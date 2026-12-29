@@ -4,7 +4,7 @@
 
 ## 🔧 Сборка проекта
 
-Требования: **JDK 17+** (для сборки обоих модулей; сам `VaultMT` таргетирует **Java 11**) и **Maven 3.6+**.
+Требования: **JDK 21+** (для запуска annotation processor'а `spongeapi`; итоговый байткод `VaultMT` — **Java 11**, `VaultMT-Hikari-Bridge` — **Java 17**) и **Maven 3.6+**.
 
 ```bash
 git clone https://github.com/Fil112/VaultMT.git

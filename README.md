@@ -17,6 +17,7 @@
 [Сборка](#-сборка-из-исходников) •
 [Команды](#-команды) •
 [API](#-пример-использования-api) •
+[RoadMap](RoadMap.md) •
 [Contributing](CONTRIBUTING.md)
 
 </div>

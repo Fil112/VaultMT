@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: 🗺️ Дорожная карта (RoadMap)
+    url: https://github.com/Fil112/VaultMT/blob/main/RoadMap.md
+    about: История версий и планы развития VaultMT.
   - name: 📦 Репозиторий VaultMT
     url: https://github.com/Fil112/VaultMT
     about: Основная страница проекта и релизы.
