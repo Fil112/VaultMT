@@ -93,3 +93,19 @@ with this Agreement.
 If any provision of this Agreement is held to be invalid or unenforceable, that provision
 shall be limited or eliminated to the minimum extent necessary, and the remaining provisions
 shall remain in full force and effect.
+
+12. API LINKING & INTEROPERABILITY EXCEPTION
+As a special exception to Section 2 and Section 3, independent plugins, addons, bridges,
+or adapters (including official interoperability modules such as VaultMT-Hikari-Bridge)
+that interact with, compile against, or invoke VaultMT's classes or APIs at runtime —
+without bundling, shading, or copying VaultMT's implementation into their own distributed
+artifact — may be licensed and distributed under their own separate license terms
+(including open-source copyleft licenses such as GNU AGPL-3.0-only, GPL, or permissive
+licenses such as MIT/Apache-2.0).
+
+This exception:
+  a) Applies solely to those independent plugins, addons, bridges, or adapters and does
+     NOT relicense VaultMT itself. VaultMT remains exclusively governed by this
+     Agreement when distributed or used.
+  b) Permits VaultMT to be installed alongside such independently licensed works on the
+     same server without creating a license conflict with Section 2.

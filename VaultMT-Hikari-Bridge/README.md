@@ -10,7 +10,7 @@
 [![Java](https://img.shields.io/badge/Java-17%2B-007396?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
 [![Paper](https://img.shields.io/badge/Paper-1.20%2B-4facfe?style=for-the-badge)](https://papermc.io/)
 [![Folia](https://img.shields.io/badge/Folia-Supported-6f42c1?style=for-the-badge)](https://papermc.io/software/folia)
-[![License](https://img.shields.io/badge/License-MT%20License-38ef7d?style=for-the-badge)](LICENSE.md)
+[![License](https://img.shields.io/badge/License-AGPL--3.0--only-38ef7d?style=for-the-badge)](LICENSE.md)
 
 </div>
 
@@ -57,4 +57,6 @@ mvn -B -nsu clean package -DskipTests
 
 ## 📄 Лицензия
 
-Распространяется по условиям [MT Software License Agreement](LICENSE.md).
+Модуль распространяется на условиях **GNU AGPL-3.0-only** ([LICENSE.md](LICENSE.md), полный текст: [AGPL-3.0.txt](AGPL-3.0.txt)) с дополнительными условиями по защите бренда MT Studio (AGPLv3, разделы 7(c) и 7(e)).
+
+Ядро `VaultMT` загружается отдельно в рантайме и остаётся под [MT Software License Agreement](../VaultMT/LICENSE.md) (раздел 12 разрешает интеграцию с независимо лицензированными мостами, включая `AGPL-3.0-only`).

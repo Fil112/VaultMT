@@ -127,9 +127,11 @@ if (economy != null) {
 
 ---
 
-## 📄 Лицензия
+## 📄 Лицензии
 
-Распространяется по условиям [MT Software License Agreement](VaultMT/LICENSE.md) ([RU](VaultMT/LICENSE_RU.md)).
+Модули репозитория лицензируются раздельно:
+- **`VaultMT` (ядро и API):** [MT Software License Agreement](VaultMT/LICENSE.md) ([RU](VaultMT/LICENSE_RU.md)), включает исключение для совместимости с независимыми мостами (раздел 12).
+- **`VaultMT-Hikari-Bridge`:** **GNU AGPL-3.0-only** ([LICENSE.md](VaultMT-Hikari-Bridge/LICENSE.md), [AGPL-3.0.txt](VaultMT-Hikari-Bridge/AGPL-3.0.txt)) с защитой бренда MT Studio (разделы 7(c) и 7(e)).
 
 <div align="center">
   <sub>Сделано с ❤️ командой <b>MT Studio</b></sub>
