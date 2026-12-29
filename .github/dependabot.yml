@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    ignore:
+      # Platform API & Java 11/17 compatibility
+      - dependency-name: "org.spigotmc:spigot-api"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "io.papermc.paper:paper-api"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.spongepowered:spongeapi"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "net.md-5:bungeecord-api"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "com.velocitypowered:velocity-api"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "com.zaxxer:HikariCP"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "redis.clients:jedis"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "com.ghostchu:quickshop-bukkit"
+        update-types: ["version-update:semver-major"]

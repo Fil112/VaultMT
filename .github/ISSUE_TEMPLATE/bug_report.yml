@@ -1,0 +1,91 @@
+name: 🐛 Сообщить о баге (Bug Report)
+description: Нашли ошибку, дедлок, дюп или некорректное поведение VaultMT?
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за помощь в улучшении **VaultMT**! Пожалуйста, заполните форму как можно подробнее.
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Модуль
+      options:
+        - VaultMT (ядро)
+        - VaultMT-Hikari-Bridge (QuickShop-Hikari)
+        - Оба / не уверен
+    validations:
+      required: true
+
+  - type: input
+    id: plugin_version
+    attributes:
+      label: Версия плагина
+      placeholder: "например, 1.2.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: server_core
+    attributes:
+      label: Платформа / ядро сервера
+      options:
+        - Paper / Purpur
+        - Folia
+        - Spigot
+        - Sponge
+        - Velocity
+        - BungeeCord / Waterfall
+    validations:
+      required: true
+
+  - type: input
+    id: server_version
+    attributes:
+      label: Версия сервера и Java
+      placeholder: "например, Paper 1.21.1, Java 21"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: database_type
+    attributes:
+      label: Хранилище данных
+      options:
+        - SQLite
+        - MySQL
+        - SQLite + Redis
+        - MySQL + Redis
+        - Не уверен / не относится к проблеме
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание проблемы
+      description: Что пошло не так?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги для воспроизведения
+      placeholder: |
+        1. Выполнить команду ...
+        2. Совершить перевод / покупку ...
+        3. Увидеть ошибку ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи / Stacktrace
+      description: Вставьте ошибки из консоли (пароли БД и Redis предварительно скройте!).
+      render: text
+    validations:
+      required: false

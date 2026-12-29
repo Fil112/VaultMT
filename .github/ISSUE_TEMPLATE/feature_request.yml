@@ -1,0 +1,47 @@
+name: ✨ Предложить идею (Feature Request)
+description: Есть идея для новой функции, адаптера или улучшения VaultMT?
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Опишите вашу идею как можно понятнее — это поможет быстрее её оценить и реализовать.
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: К чему относится идея
+      options:
+        - VaultMT (ядро / API)
+        - VaultMT-Hikari-Bridge
+        - Новый мост / аддон
+        - Прокси (BungeeCord / Velocity)
+        - Документация
+    validations:
+      required: false
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Суть предложения
+      description: Кратко опишите, что именно вы хотите добавить или изменить.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему это решает?
+      description: Зачем это нужно администраторам, игрокам или разработчикам?
+    validations:
+      required: false
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Как вы видите реализацию / API / конфиг?
+      placeholder: |
+        Например, команда `/emt top` или новый метод в `EconomyProvider`: ...
+    validations:
+      required: false

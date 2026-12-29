@@ -1,0 +1,7 @@
+name: VaultMT-Hikari-Bridge
+version: 1.2.0
+main: mt.bridge.VaultMTHikariBridge
+api-version: "1.20"
+authors: [ Keylo ]
+description: "Официальный мост экономики между VaultMT и QuickShop-Hikari."
+depend: [VaultMT, QuickShop-Hikari]
