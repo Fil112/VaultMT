@@ -30,7 +30,7 @@
 | Модуль | Описание | Требования | Артефакт |
 | :--- | :--- | :--- | :--- |
 | **[📦 VaultMT](./VaultMT/)** | Главное ядро экономики и API: атомарные транзакции, SQLite/MySQL (HikariCP), кэш и синхронизация через Redis Pub/Sub, поддержка Bukkit/Paper/Folia, Sponge, BungeeCord и Velocity. | `Java 11+` | `VaultMT/target/vaultmt-1.2.0.jar` |
-| **[🌉 VaultMT-Hikari-Bridge](./VaultMT-Hikari-Bridge/)** | Официальный адаптер (мост) для интеграции VaultMT с магазинами **QuickShop-Hikari**. | `Java 17+`, `Paper 1.20+` | `VaultMT-Hikari-Bridge/target/VaultMT-Hikari-Bridge-1.2.0.jar` |
+| **[🌉 VaultMT-Hikari-Bridge](./VaultMT-Hikari-Bridge/)** | Официальный адаптер (мост) для интеграции VaultMT с магазинами **QuickShop-Hikari** (`6.2.0.11+`, без Vault: `economy-type: -1`). | `Java 17+`, `Paper / Folia 1.20+` | `VaultMT-Hikari-Bridge/target/VaultMT-Hikari-Bridge-1.2.0.jar` |
 
 ---
 

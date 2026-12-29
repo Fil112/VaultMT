@@ -4,10 +4,14 @@ import com.ghostchu.quickshop.api.obj.QUser;
 import mt.vault.api.EconomyProvider;
 import mt.vault.api.TransactionResult;
 import mt.vault.api.VaultMT;
+import mt.vault.bukkit.VaultMTBukkit;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.EconomyProvider {
 
@@ -23,6 +27,22 @@ public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.
 
     private boolean isDefaultCurrency(@Nullable String currency) {
         return currency == null || currency.isEmpty();
+    }
+
+    private String resolveDefaultCurrency() {
+        VaultMTBukkit plugin = VaultMTBukkit.getInstance();
+        if (plugin != null) {
+            return plugin.getConfig().getString("economy.default-currency", "mt");
+        }
+        return "mt";
+    }
+
+    private boolean isValidUser(@Nullable QUser user) {
+        if (user == null || user.getUniqueId() == null) {
+            setError("User or UUID is null");
+            return false;
+        }
+        return true;
     }
 
     private boolean isValidAmount(@Nullable BigDecimal amount) {
@@ -66,25 +86,65 @@ public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.
 
     @Override
     public boolean supportsCurrency(@NotNull String world, @Nullable String currency) {
-        return true;
+        if (isDefaultCurrency(currency)) {
+            return true;
+        }
+        VaultMTBukkit plugin = VaultMTBukkit.getInstance();
+        if (plugin == null) {
+            return true;
+        }
+        ConfigurationSection section = plugin.getConfig().getConfigurationSection("economy.currencies");
+        if (section == null || section.getKeys(false).isEmpty()) {
+            return true;
+        }
+        for (String key : section.getKeys(false)) {
+            if (key.equalsIgnoreCase(currency)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
     public @NotNull String format(@NotNull BigDecimal amount, @NotNull String world, @Nullable String currency) {
-        String curr = isDefaultCurrency(currency) ? "mt" : currency;
-        return String.format("%.2f %s", amount.doubleValue(), curr);
+        String curr = isDefaultCurrency(currency) ? resolveDefaultCurrency() : currency;
+        String symbol = curr;
+        String format = "%.2f %s";
+
+        VaultMTBukkit plugin = VaultMTBukkit.getInstance();
+        if (plugin != null) {
+            FileConfiguration config = plugin.getConfig();
+            symbol = config.getString("economy.currencies." + curr.toLowerCase() + ".symbol",
+                    config.getString("economy.currencies." + curr + ".symbol", curr));
+            format = config.getString("economy.currencies." + curr.toLowerCase() + ".format",
+                    config.getString("economy.currencies." + curr + ".format", "%.2f %s"));
+        }
+
+        double val = amount.doubleValue();
+        try {
+            if (format.contains("%s")) {
+                return String.format(format, val, symbol);
+            }
+            return String.format(format, val);
+        } catch (Exception e) {
+            return String.format("%.2f %s", val, symbol);
+        }
     }
 
     @Override
     public @NotNull BigDecimal balance(@NotNull QUser user, @NotNull String world, @Nullable String currency) {
+        if (!isValidUser(user)) {
+            return BigDecimal.ZERO;
+        }
         EconomyProvider mtCore = core();
         if (mtCore == null) {
             setError("VaultMT provider is unavailable");
             return BigDecimal.ZERO;
         }
+        UUID uuid = user.getUniqueId();
         double bal = isDefaultCurrency(currency)
-                ? mtCore.getBalance(user.getUniqueId())
-                : mtCore.getBalance(user.getUniqueId(), currency);
+                ? mtCore.getBalance(uuid)
+                : mtCore.getBalance(uuid, currency);
         if (!Double.isFinite(bal)) {
             return BigDecimal.ZERO;
         }
@@ -93,6 +153,9 @@ public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.
 
     @Override
     public boolean deposit(@NotNull QUser user, @NotNull String world, @Nullable String currency, @NotNull BigDecimal amount) {
+        if (!isValidUser(user)) {
+            return false;
+        }
         EconomyProvider mtCore = core();
         if (mtCore == null) {
             setError("VaultMT provider is unavailable");
@@ -102,10 +165,11 @@ public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.
             return false;
         }
 
+        UUID uuid = user.getUniqueId();
         double amt = amount.doubleValue();
         TransactionResult result = isDefaultCurrency(currency)
-                ? mtCore.deposit(user.getUniqueId(), amt)
-                : mtCore.deposit(user.getUniqueId(), amt, currency);
+                ? mtCore.deposit(uuid, amt)
+                : mtCore.deposit(uuid, amt, currency);
 
         if (!result.isSuccess()) {
             setError(result.errorMessage() != null ? result.errorMessage() : result.status().name());
@@ -115,6 +179,9 @@ public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.
 
     @Override
     public boolean withdraw(@NotNull QUser user, @NotNull String world, @Nullable String currency, @NotNull BigDecimal amount) {
+        if (!isValidUser(user)) {
+            return false;
+        }
         EconomyProvider mtCore = core();
         if (mtCore == null) {
             setError("VaultMT provider is unavailable");
@@ -124,10 +191,11 @@ public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.
             return false;
         }
 
+        UUID uuid = user.getUniqueId();
         double amt = amount.doubleValue();
         TransactionResult result = isDefaultCurrency(currency)
-                ? mtCore.withdraw(user.getUniqueId(), amt)
-                : mtCore.withdraw(user.getUniqueId(), amt, currency);
+                ? mtCore.withdraw(uuid, amt)
+                : mtCore.withdraw(uuid, amt, currency);
 
         if (!result.isSuccess()) {
             setError(result.errorMessage() != null ? result.errorMessage() : result.status().name());
@@ -137,6 +205,9 @@ public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.
 
     @Override
     public boolean transfer(@NotNull QUser from, @NotNull QUser to, @NotNull String world, @Nullable String currency, @NotNull BigDecimal amount) {
+        if (!isValidUser(from) || !isValidUser(to)) {
+            return false;
+        }
         EconomyProvider mtCore = core();
         if (mtCore == null) {
             setError("VaultMT provider is unavailable");
@@ -146,12 +217,18 @@ public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.
             return false;
         }
 
+        UUID fromUuid = from.getUniqueId();
+        UUID toUuid = to.getUniqueId();
+        if (fromUuid.equals(toUuid)) {
+            return true;
+        }
+
         double amt = amount.doubleValue();
         boolean useDefault = isDefaultCurrency(currency);
 
         TransactionResult withdraw = useDefault
-                ? mtCore.withdraw(from.getUniqueId(), amt)
-                : mtCore.withdraw(from.getUniqueId(), amt, currency);
+                ? mtCore.withdraw(fromUuid, amt)
+                : mtCore.withdraw(fromUuid, amt, currency);
 
         if (!withdraw.isSuccess()) {
             setError(withdraw.errorMessage() != null ? withdraw.errorMessage() : withdraw.status().name());
@@ -159,8 +236,8 @@ public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.
         }
 
         TransactionResult deposit = useDefault
-                ? mtCore.deposit(to.getUniqueId(), amt)
-                : mtCore.deposit(to.getUniqueId(), amt, currency);
+                ? mtCore.deposit(toUuid, amt)
+                : mtCore.deposit(toUuid, amt, currency);
 
         if (deposit.isSuccess()) {
             return true;
@@ -168,11 +245,11 @@ public class HikariEconomyAdapter implements com.ghostchu.quickshop.api.economy.
 
         // Откат при ошибке начисления
         TransactionResult refund = useDefault
-                ? mtCore.deposit(from.getUniqueId(), amt)
-                : mtCore.deposit(from.getUniqueId(), amt, currency);
+                ? mtCore.deposit(fromUuid, amt)
+                : mtCore.deposit(fromUuid, amt, currency);
 
         if (!refund.isSuccess()) {
-            setError("Deposit failed and refund failed for " + from.getUniqueId());
+            setError("Deposit failed and refund failed for " + fromUuid);
         } else {
             setError(deposit.errorMessage() != null ? deposit.errorMessage() : deposit.status().name());
         }

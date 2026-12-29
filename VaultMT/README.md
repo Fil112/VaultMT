@@ -46,7 +46,7 @@
 3. Выберите тип БД (`sqlite` или `mysql`) и при необходимости включите `storage.redis.enabled: true`.
 4. Примените изменения командой `/emt reload` (или `/vmtp reload` на прокси).
 
-> **Примечание:** Для работы с **QuickShop-Hikari** дополнительно установите [VaultMT-Hikari-Bridge](../VaultMT-Hikari-Bridge/).
+> **Примечание:** Для работы с **QuickShop-Hikari** (`6.2.0.11+`) дополнительно установите [VaultMT-Hikari-Bridge](../VaultMT-Hikari-Bridge/) и (если не установлен Vault) укажите `economy-type: -1` в `plugins/QuickShop-Hikari/config.yml`.
 
 ---
 
